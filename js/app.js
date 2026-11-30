@@ -176,6 +176,9 @@ function renderProfile(container) {
         ${Object.entries(THEMES).map(([id, t]) => `<button class="theme-option ${state.data.settings.theme === id ? 'active' : ''}" style="background:${t.paper}; color:${t.ink};" onclick="state.data.settings.theme='${id}'; applyTheme(); saveData(); render();"><i style="background:${t.button}"></i>${t.name}</button>`).join('')}
       </div>
 
+      <label class="field-label" style="margin-top:16px;">Vokabeln in meiner Schrift</label>
+      <div class="toggle-row">${[[true, 'An'], [false, 'Aus']].map(([v, l]) => `<div class="toggle-btn ${(state.data.settings.handwriting !== false) === v ? 'active' : ''}" onclick="state.data.settings.handwriting=${v}; saveData(); render();">${l}</div>`).join('')}</div>
+
       <label class="field-label" style="margin-top:16px;">Konto</label>
       ${state.authUser
         ? `<p class="note" style="margin:0 0 8px;">Angemeldet als ${esc(state.authUser.email)}.</p>${syncStatusHtml()}<button class="btn btn-outline" onclick="logout()">Abmelden</button>`
