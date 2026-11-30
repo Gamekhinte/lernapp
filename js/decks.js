@@ -658,7 +658,7 @@ function cardSides(item, dir) {
     frontLabel: vocab ? (fwd ? getLangConfig(lang).name : 'Deutsch') : (fwd ? 'Begriff' : 'Erklärung'),
     backLabel: vocab ? (fwd ? 'Deutsch' : getLangConfig(lang).name) : (fwd ? 'Erklärung' : 'Begriff'),
     deckName: deck?.name || '',
-    hand: String(deck?.id || '').startsWith('preset-voc-')
+    hand: String(deck?.id || '').startsWith('preset-voc-') && state.data.settings.handwriting !== false
   };
 }
 
